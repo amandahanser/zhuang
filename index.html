@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Neo City Command Center — 未来城市智能控制中心" />
+  <title>Neo City Command Center · 未来城市智能控制中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--3" aria-hidden="true"></div>
+  <canvas id="particles" class="bg-particles" aria-hidden="true"></canvas>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#hero">
+        <span class="brand-logo" aria-hidden="true">
+          <span class="brand-logo__core"></span>
+        </span>
+        <span class="brand-text">
+          <strong>NEO<span class="accent">CITY</span></strong>
+          <small>COMMAND CENTER</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#overview">实时总览</a>
+        <a href="#metrics">数据监测</a>
+        <a href="#ai">AI 预测</a>
+        <a href="#alerts">系统警报</a>
+        <a href="#districts">城区状态</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="status-pill">
+          <span class="dot dot--live"></span>
+          <span>系统在线</span>
+        </div>
+        <div class="nav-clock" id="navClock">--:--:--</div>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-badge reveal">
+          <span class="dot dot--live"></span>
+          NEO CITY · 网络运行 V4.8 · 第 7 代神经网格
+        </div>
+        <h1 class="hero-title reveal">
+          未来城市<br />
+          <span class="gradient-text">智能控制中心</span>
+        </h1>
+        <p class="hero-sub reveal">
+          实时汇聚全城传感网络、能源脉络与交通神经，借助 AI 神经引擎预测城市脉搏，
+          让千万级数据在毫秒间汇成可决策的城市智慧。
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#overview" class="btn btn--primary">
+            <span>进入控制台</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg>
+          </a>
+          <a href="#ai" class="btn btn--ghost">查看 AI 预测</a>
+        </div>
+
+        <div class="hero-stats reveal">
+          <div class="hero-stat">
+            <span class="hero-stat__num" data-count="12480000" data-suffix="">0</span>
+            <span class="hero-stat__label">接入设备节点</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__num" data-count="99.98" data-decimals="2" data-suffix="%">0</span>
+            <span class="hero-stat__label">系统稳定率</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat__num" data-count="47" data-suffix="ms">0</span>
+            <span class="hero-stat__label">平均响应延迟</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="orbit">
+          <div class="orbit__ring orbit__ring--1"></div>
+          <div class="orbit__ring orbit__ring--2"></div>
+          <div class="orbit__ring orbit__ring--3"></div>
+          <div class="orbit__core">
+            <span class="orbit__pulse"></span>
+            <span class="orbit__label">AI<br/>CORE</span>
+          </div>
+          <div class="orbit__satellite orbit__satellite--1"></div>
+          <div class="orbit__satellite orbit__satellite--2"></div>
+          <div class="orbit__satellite orbit__satellite--3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="section-head reveal">
+        <span class="section-tag">CITY OVERVIEW</span>
+        <h2 class="section-title">城市实时状态总览</h2>
+        <p class="section-desc">全城核心指标实时同步，数据每 3 秒刷新一次。</p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="glass overview-card reveal">
+          <div class="overview-card__icon icon--blue">◉</div>
+          <div class="overview-card__body">
+            <span class="overview-card__num" data-count="2847" data-suffix="">0</span>
+            <span class="overview-card__label">在线传感器（千）</span>
+          </div>
+          <span class="trend trend--up">▲ 2.4%</span>
+        </div>
+        <div class="glass overview-card reveal">
+          <div class="overview-card__icon icon--purple">⚡</div>
+          <div class="overview-card__body">
+            <span class="overview-card__num" data-count="86" data-suffix="%">0</span>
+            <span class="overview-card__label">电网负载</span>
+          </div>
+          <span class="trend trend--down">▼ 1.1%</span>
+        </div>
+        <div class="glass overview-card reveal">
+          <div class="overview-card__icon icon--cyan">⬡</div>
+          <div class="overview-card__body">
+            <span class="overview-card__num" data-count="1342" data-suffix="">0</span>
+            <span class="overview-card__label">活跃自动驾驶车</span>
+          </div>
+          <span class="trend trend--up">▲ 5.7%</span>
+        </div>
+        <div class="glass overview-card reveal">
+          <div class="overview-card__icon icon--pink">✦</div>
+          <div class="overview-card__body">
+            <span class="overview-card__num" data-count="58" data-suffix="">0</span>
+            <span class="overview-card__label">运行中无人机</span>
+          </div>
+          <span class="trend trend--up">▲ 0.9%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="section" id="metrics">
+      <div class="section-head reveal">
+        <span class="section-tag">LIVE METRICS</span>
+        <h2 class="section-title">核心数据监测</h2>
+        <p class="section-desc">能源、交通、空气与安全四维度实时数据矩阵。</p>
+      </div>
+
+      <div class="metric-grid">
+        <!-- Energy -->
+        <article class="glass metric-card reveal">
+          <header class="metric-card__head">
+            <div>
+              <span class="metric-card__tag">ENERGY</span>
+              <h3>能源消耗</h3>
+            </div>
+            <span class="metric-card__icon icon--purple">⚡</span>
+          </header>
+          <div class="metric-card__value">
+            <span data-count="3.42" data-decimals="2" data-suffix=" GW" class="big-num">0</span>
+          </div>
+          <div class="bars" id="energyBars" aria-hidden="true"></div>
+          <footer class="metric-card__foot">
+            <span><i class="legend legend--green"></i>清洁能源 72%</span>
+            <span class="trend trend--down">▼ 1.1% 同比</span>
+          </footer>
+        </article>
+
+        <!-- Traffic -->
+        <article class="glass metric-card reveal">
+          <header class="metric-card__head">
+            <div>
+              <span class="metric-card__tag">TRAFFIC</span>
+              <h3>交通拥堵指数</h3>
+            </div>
+            <span class="metric-card__icon icon--cyan">⬡</span>
+          </header>
+          <div class="gauge">
+            <svg viewBox="0 0 120 120" class="gauge__svg">
+              <circle class="gauge__track" cx="60" cy="60" r="50"></circle>
+              <circle class="gauge__fill" id="trafficGauge" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <div class="gauge__center">
+              <span class="big-num" data-count="34" data-suffix="" id="trafficVal">0</span>
+              <small>畅通</small>
+            </div>
+          </div>
+          <footer class="metric-card__foot">
+            <span><i class="legend legend--cyan"></i>主干道平均 52 km/h</span>
+          </footer>
+        </article>
+
+        <!-- Air quality -->
+        <article class="glass metric-card reveal">
+          <header class="metric-card__head">
+            <div>
+              <span class="metric-card__tag">AIR · AQI</span>
+              <h3>空气质量指数</h3>
+            </div>
+            <span class="metric-card__icon icon--green">❋</span>
+          </header>
+          <div class="metric-card__value">
+            <span data-count="42" data-suffix="" class="big-num">0</span>
+            <span class="badge badge--good">优</span>
+          </div>
+          <div class="spark" id="airSpark" aria-hidden="true"></div>
+          <footer class="metric-card__foot">
+            <span><i class="legend legend--green"></i>PM2.5 · 18 μg/m³</span>
+            <span class="trend trend--up">▲ 改善中</span>
+          </footer>
+        </article>
+
+        <!-- Safety -->
+        <article class="glass metric-card reveal">
+          <header class="metric-card__head">
+            <div>
+              <span class="metric-card__tag">SECURITY</span>
+              <h3>城市安全等级</h3>
+            </div>
+            <span class="metric-card__icon icon--blue">🛡</span>
+          </header>
+          <div class="safety">
+            <div class="safety__level">
+              <span class="big-num">A+</span>
+              <small>城市防护网络稳定</small>
+            </div>
+            <div class="safety__ring">
+              <svg viewBox="0 0 120 120" class="gauge__svg">
+                <circle class="gauge__track" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge__fill gauge__fill--blue" id="safetyGauge" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="gauge__center">
+                <span class="big-num" data-count="96" data-suffix="%" id="safetyVal">0</span>
+              </div>
+            </div>
+          </div>
+          <footer class="metric-card__foot">
+            <span><i class="legend legend--blue"></i>响应单位 320 在线</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI PREDICTION -->
+    <section class="section" id="ai">
+      <div class="section-head reveal">
+        <span class="section-tag">AI ENGINE</span>
+        <h2 class="section-title">AI 预测分析</h2>
+        <p class="section-desc">神经引擎基于历史与实时数据预测未来 24 小时城市运行态势。</p>
+      </div>
+
+      <div class="ai-grid">
+        <article class="glass ai-chart reveal">
+          <header class="ai-chart__head">
+            <h3>未来 24 小时负载预测</h3>
+            <div class="ai-chart__legend">
+              <span><i class="legend legend--purple"></i>预测</span>
+              <span><i class="legend legend--cyan"></i>实测</span>
+            </div>
+          </header>
+          <div class="chart">
+            <svg viewBox="0 0 600 240" preserveAspectRatio="none" class="chart__svg" id="aiChart">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(139,92,246,.45)"/>
+                  <stop offset="100%" stop-color="rgba(139,92,246,0)"/>
+                </linearGradient>
+              </defs>
+              <g class="chart__grid" id="chartGrid"></g>
+              <path class="chart__area" id="chartArea" d=""></path>
+              <path class="chart__line" id="chartLine" d=""></path>
+              <path class="chart__line chart__line--alt" id="chartLineAlt" d=""></path>
+            </svg>
+          </div>
+        </article>
+
+        <div class="ai-side">
+          <article class="glass ai-insight reveal">
+            <div class="ai-insight__head">
+              <span class="ai-orb"></span>
+              <h3>AI 洞察</h3>
+            </div>
+            <ul class="ai-insight__list" id="aiInsights">
+              <li>预计 18:00 出现晚高峰，建议提前调度 12% 公交运力。</li>
+              <li>东部光伏园区将于 14:30 达到发电峰值，可反哺中央电网。</li>
+              <li>明日空气质量持续优良，置信度 94.2%。</li>
+            </ul>
+          </article>
+          <article class="glass ai-confidence reveal">
+            <h3>模型置信度</h3>
+            <div class="conf-ring">
+              <svg viewBox="0 0 120 120" class="gauge__svg">
+                <circle class="gauge__track" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge__fill gauge__fill--pink" id="confGauge" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="gauge__center">
+                <span class="big-num" data-count="94" data-suffix="%" id="confVal">0</span>
+                <small>准确率</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="section" id="alerts">
+      <div class="section-head reveal">
+        <span class="section-tag">SYSTEM ALERTS</span>
+        <h2 class="section-title">系统警报列表</h2>
+        <p class="section-desc">全城事件实时滚动，按优先级智能分类。</p>
+      </div>
+
+      <div class="glass alert-panel reveal">
+        <div class="alert-panel__head">
+          <div class="alert-tabs" id="alertTabs">
+            <button class="alert-tab is-active" data-filter="all">全部</button>
+            <button class="alert-tab" data-filter="critical">紧急</button>
+            <button class="alert-tab" data-filter="warning">警告</button>
+            <button class="alert-tab" data-filter="info">信息</button>
+          </div>
+          <span class="alert-count" id="alertCount">—</span>
+        </div>
+        <ul class="alert-list" id="alertList"></ul>
+      </div>
+    </section>
+
+    <!-- DISTRICTS -->
+    <section class="section" id="districts">
+      <div class="section-head reveal">
+        <span class="section-tag">DISTRICTS</span>
+        <h2 class="section-title">城市区域状态</h2>
+        <p class="section-desc">六大智能城区运行状态实时热力监测。</p>
+      </div>
+
+      <div class="district-grid" id="districtGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo" aria-hidden="true"><span class="brand-logo__core"></span></span>
+        <div>
+          <strong>NEO<span class="accent">CITY</span> COMMAND CENTER</strong>
+          <p>未来城市智能控制中心 · 数据可视化大屏演示</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Neo City Authority</span>
+        <span>课程作业展示作品 · Demo</span>
+        <span class="footer-clock" id="footerClock">--:--:--</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
